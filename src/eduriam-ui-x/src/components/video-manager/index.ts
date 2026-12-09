@@ -1,10 +1,11 @@
 // RemotionVideoPlayer
 export { VideoPlayer as RemotionVideoPlayer } from "./video-player/VideoPlayer";
-export type { IVideoPlayer as IRemotionVideoPlayer } from "./video-player/VideoPlayer";
+export type { IVideoPlayer as IRemotionVideoPlayer, VideoPlaybackHandle } from "./video-player/VideoPlayer";
 export { DEFAULT_VIDEO_FPS } from "./video-player/videoPlayerConfig";
 export type { Caption } from "./video-scenes/Scene";
 
 // VideoBuilder
+export { buildSlideTimings } from "./video-builder/slideTiming";
 export { VideoBuilder } from "./video-builder/VideoBuilder";
 
 // Types - shared

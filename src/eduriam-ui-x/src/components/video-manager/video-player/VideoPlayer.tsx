@@ -4,6 +4,7 @@ import { Player, type PlayerRef } from "@remotion/player";
 import React, {
   useCallback,
   useEffect,
+  useImperativeHandle,
   useMemo,
   useRef,
   useState,
@@ -12,6 +13,7 @@ import React, {
 import { VideoBuilder } from "../video-builder/VideoBuilder";
 import { Caption } from "../video-scenes/Scene";
 import type { VideoDefinition } from "../video/VideoDefinition";
+import { millisecondsToFrames } from "../util/timing";
 import styles from "./VideoPlayer.module.css";
 import { Captions } from "./components/Captions/Captions";
 import {
@@ -24,7 +26,12 @@ export type { VideoPlaybackState } from "./components/VideoOverlayControls/Video
 
 const HOVER_HIDE_DELAY_MS = 2500;
 
+export interface VideoPlaybackHandle {
+  pauseAndGetFrame(): number | undefined;
+}
+
 export interface IVideoPlayer {
+  playbackRef?: React.Ref<VideoPlaybackHandle>;
   /** The video definition that describes what to render. */
   videoDefinition: VideoDefinition;
   /** Optional captions in Remotion Caption format. */
@@ -53,29 +60,26 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
   onEnded,
   paused = false,
   seekRequest,
+  playbackRef,
 }) => {
   const playerRef = useRef<PlayerRef>(null);
+  useImperativeHandle(playbackRef, () => ({
+    pauseAndGetFrame() {
+      const player = playerRef.current;
+      if (!player) return undefined;
+      player.pause();
+      return player.getCurrentFrame();
+    },
+  }), []);
 
   const { videoComponent, durationInFrames, fps, videoWidth, videoHeight } =
     useMemo(() => VideoBuilder.buildVideo(videoDefinition), [videoDefinition]);
 
-  useEffect(() => {
-    if (seekRequest)
-      playerRef.current?.seekTo(
-        Math.max(
-          0,
-          Math.min(
-            durationInFrames - 1,
-            Math.round((seekRequest.timeMs / 1000) * fps),
-          ),
-        ),
-      );
-  }, [seekRequest, fps, durationInFrames]);
   const [currentFrame, setCurrentFrame] = useState(0);
   const [playbackState, setPlaybackState] = useState<VideoPlaybackState>(
     autoPlay ? "playing" : "paused",
   );
-  const [progress, setProgress] = useState(0);
+
   const [isMuted, setIsMuted] = useState(false);
   const [hovered, setHovered] = useState(false);
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout>>();
@@ -85,10 +89,12 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
     const player = playerRef.current;
     if (!player) return;
 
-    const onFrame = () => {
-      const frame = player.getCurrentFrame();
-      setCurrentFrame(frame);
-      setProgress(durationInFrames > 0 ? (frame / durationInFrames) * 100 : 0);
+    const onFrame = ({ detail }: { detail: { frame: number } }) => {
+      setCurrentFrame(detail.frame);
+    };
+    const onSeek = ({ detail }: { detail: { frame: number } }) => {
+      setCurrentFrame(detail.frame);
+      setPlaybackState((state) => state === "ended" ? "paused" : state);
     };
 
     const onPlay = () => setPlaybackState("playing");
@@ -97,22 +103,30 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
     };
     const handleEnded = () => {
       setPlaybackState("ended");
-      setProgress(100);
       onEnded?.();
     };
 
     player.addEventListener("frameupdate", onFrame);
+    player.addEventListener("seeked", onSeek);
     player.addEventListener("play", onPlay);
     player.addEventListener("pause", onPause);
     player.addEventListener("ended", handleEnded);
 
     return () => {
       player.removeEventListener("frameupdate", onFrame);
+      player.removeEventListener("seeked", onSeek);
       player.removeEventListener("play", onPlay);
       player.removeEventListener("pause", onPause);
       player.removeEventListener("ended", handleEnded);
     };
   }, [durationInFrames, videoDefinition, onEnded]);
+
+  useEffect(() => {
+    if (!seekRequest) return;
+    playerRef.current?.seekTo(
+      Math.max(0, Math.min(durationInFrames - 1, millisecondsToFrames(seekRequest.timeMs, fps))),
+    );
+  }, [seekRequest, fps, durationInFrames]);
 
   // Sync mute state with the player.
   useEffect(() => {
@@ -152,12 +166,9 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
     (fraction: number) => {
       const player = playerRef.current;
       if (!player) return;
-      player.seekTo(Math.round(fraction * durationInFrames));
-      if (playbackState === "ended") {
-        setPlaybackState("paused");
-      }
+      player.seekTo(Math.round(fraction * (durationInFrames - 1)));
     },
-    [durationInFrames, playbackState],
+    [durationInFrames],
   );
 
   const handleMuteToggle = useCallback(() => setIsMuted((prev) => !prev), []);
@@ -234,7 +245,7 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
 
       <VideoOverlayControls
         playbackState={playbackState}
-        progress={progress}
+        progress={playbackState === "ended" ? 100 : (currentFrame / durationInFrames) * 100}
         isMuted={isMuted}
         visible={hovered}
         onPlayPause={handlePlayPause}

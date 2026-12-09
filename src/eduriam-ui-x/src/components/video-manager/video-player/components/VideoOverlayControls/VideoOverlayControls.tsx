@@ -96,6 +96,7 @@ export const VideoOverlayControls: React.FC<IVideoOverlayControls> = ({
         ) : (
           <Box
             component="button"
+            aria-label={playbackState === "playing" ? "Pause" : "Play"}
             onClick={(e: React.MouseEvent) => {
               e.stopPropagation();
               onPlayPause();
@@ -149,6 +150,7 @@ export const VideoOverlayControls: React.FC<IVideoOverlayControls> = ({
             borderRadius: 4,
             backgroundColor: theme.palette.background.paper,
             "& .MuiLinearProgress-bar": {
+              transition: "none",
               borderRadius: 4,
               backgroundColor: theme.palette.primary.main,
             },
