@@ -36,6 +36,11 @@ const config: StorybookConfig = {
   async viteFinal(config) {
     // Resolve each workspace's aliases using its own tsconfig.json.
     config.plugins = [...(config.plugins ?? []), tsconfigPaths()];
+    // Pre-bundle the JSX development runtime before browser tests start.
+    config.optimizeDeps = {
+      ...config.optimizeDeps,
+      include: [...(config.optimizeDeps?.include ?? []), "react/jsx-dev-runtime"],
+    };
     return config;
   },
 };
