@@ -31,14 +31,20 @@ export const Base: Story = {
     await step?.("Correct", async () => {
       await userEvent.click(canvas.getByText("suis"));
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("RIGHT"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "RIGHT",
+          expect.any(String),
+        ),
       );
     });
     await step?.("Incorrect", async () => {
       await userEvent.click(canvas.getByText("suis"));
       await userEvent.click(canvas.getByText("est"));
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("WRONG"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "WRONG",
+          expect.any(String),
+        ),
       );
     });
   },

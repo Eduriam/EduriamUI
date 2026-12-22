@@ -39,7 +39,10 @@ export const Base: Story = {
   },
   play: async ({ canvas, args, step, userEvent }) => {
     await step?.("None", async () => {
-      await expect(args.onAnswerStateChange).toHaveBeenCalledWith("NONE");
+      await expect(args.onAnswerStateChange).toHaveBeenCalledWith(
+        "NONE",
+        expect.any(String),
+      );
     });
 
     await step?.("Fill correct cells", async () => {
@@ -48,7 +51,10 @@ export const Base: Story = {
       const input11 = canvas.getByTestId("blank-1-1") as HTMLInputElement;
       await userEvent.type(input11, "es");
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("RIGHT"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "RIGHT",
+          expect.any(String),
+        ),
       );
     });
 
@@ -57,7 +63,10 @@ export const Base: Story = {
       await userEvent.clear(input11);
       await userEvent.type(input11, "est");
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("WRONG"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "WRONG",
+          expect.any(String),
+        ),
       );
     });
   },

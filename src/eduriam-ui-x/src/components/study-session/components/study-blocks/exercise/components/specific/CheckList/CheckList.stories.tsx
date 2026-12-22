@@ -24,20 +24,29 @@ export const Base: Story = {
   play: async ({ canvas, userEvent, args, step }) => {
     // None
     await step?.("None", async () => {
-      await expect(args.onAnswerStateChange).toHaveBeenCalledWith("NONE");
+      await expect(args.onAnswerStateChange).toHaveBeenCalledWith(
+        "NONE",
+        expect.any(String),
+      );
     });
     // Wrong (partial)
     await step?.("Partial", async () => {
       const boxes = canvas.getAllByRole("checkbox");
       await userEvent.click(boxes[0]);
-      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("WRONG");
+      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+        "WRONG",
+        expect.any(String),
+      );
     });
     // Right (all)
     await step?.("All", async () => {
       const boxes = canvas.getAllByRole("checkbox");
       await userEvent.click(boxes[1]);
       await userEvent.click(boxes[2]);
-      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("RIGHT");
+      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+        "RIGHT",
+        expect.any(String),
+      );
     });
   },
 };

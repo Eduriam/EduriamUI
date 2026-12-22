@@ -33,20 +33,29 @@ export const Base: Story = {
   },
   play: async ({ canvas, args, step }) => {
     await step?.("None", async () => {
-      await expect(args.onAnswerStateChange).toHaveBeenCalledWith("NONE");
+      await expect(args.onAnswerStateChange).toHaveBeenCalledWith(
+        "NONE",
+        expect.any(String),
+      );
     });
     await step?.("Correct pair 1", async () => {
       await userEvent.click(canvas.getByRole("button", { name: "cat" }));
       await userEvent.click(canvas.getByRole("button", { name: "chat" }));
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("NONE"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "NONE",
+          expect.any(String),
+        ),
       );
     });
     await step?.("Correct pair 2", async () => {
       await userEvent.click(canvas.getByRole("button", { name: "dog" }));
       await userEvent.click(canvas.getByRole("button", { name: "chien" }));
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("RIGHT"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "RIGHT",
+          expect.any(String),
+        ),
       );
     });
   },

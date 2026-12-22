@@ -1,11 +1,27 @@
 import { theme } from "@eduriam/ui-core";
+import { Player } from "@remotion/player";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { List } from "./List";
+import { type IList, List } from "./List";
+
+const StoryComposition = ({ comp }: { comp: IList }) => <List comp={comp} />;
 
 const meta: Meta<typeof List> = {
   title: "x/video-manager/video-components/List",
   component: List,
+  render: (args) => (
+    <Player
+      component={StoryComposition}
+      inputProps={{ comp: args.comp }}
+      durationInFrames={300}
+      fps={30}
+      compositionWidth={1920}
+      compositionHeight={1080}
+      controls
+      style={{ width: "100%", height: "100%" }}
+      acknowledgeRemotionLicense={true}
+    />
+  ),
   decorators: [
     (Story) => (
       <div
@@ -59,6 +75,3 @@ export const Ordered: Story = {
     },
   },
 };
-
-
-

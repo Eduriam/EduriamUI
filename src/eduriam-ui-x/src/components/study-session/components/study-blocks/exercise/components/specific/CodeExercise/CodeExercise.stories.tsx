@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import type { CodeEditorTab } from "../CodeEditor/CodeEditorTypes";
 import { CodeExercise } from "./CodeExercise";
@@ -286,7 +286,7 @@ const typingTerminalTab: CodeEditorTab = {
   id: "terminal",
   label: "terminal",
   type: "terminal",
-  lines: ['> python main.py', 'Hello, World!'],
+  lines: ["> python main.py", "Hello, World!"],
 };
 
 export const FillInBlankWithoutOptions: Story = {
@@ -304,8 +304,10 @@ export const FillInBlankWithoutOptions: Story = {
     await userEvent.click(blankInput);
     await expect(canvas.getByRole("button", { name: ":" })).toBeInTheDocument();
 
-    await userEvent.tab();
-    await expect(canvas.queryByRole("button", { name: ":" })).toBeNull();
+    blankInput.blur();
+    await waitFor(() =>
+      expect(canvas.queryByRole("button", { name: ":" })).toBeNull(),
+    );
   },
 };
 
@@ -354,7 +356,9 @@ export const TwoFillInCodeTabs: Story = {
     await userEvent.click(textarea);
     await expect(canvas.getByRole("button", { name: "{" })).toBeInTheDocument();
 
-    await userEvent.tab();
-    await expect(canvas.queryByRole("button", { name: "{" })).toBeNull();
+    textarea.blur();
+    await waitFor(() =>
+      expect(canvas.queryByRole("button", { name: "{" })).toBeNull(),
+    );
   },
 };

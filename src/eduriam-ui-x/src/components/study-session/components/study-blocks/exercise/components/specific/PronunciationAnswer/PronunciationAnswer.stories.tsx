@@ -51,14 +51,20 @@ export const Base: Story = {
   },
   play: async ({ args, step }) => {
     await step?.("None", async () => {
-      await expect(args.onAnswerStateChange).toHaveBeenCalledWith("NONE");
+      await expect(args.onAnswerStateChange).toHaveBeenCalledWith(
+        "NONE",
+        expect.any(String),
+      );
     });
     await step?.("Correct", async () => {
       window.dispatchEvent(
         new CustomEvent("x-mock-transcript", { detail: "HeLLo" }),
       );
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("RIGHT"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "RIGHT",
+          expect.any(String),
+        ),
       );
     });
     await step?.("Incorrect", async () => {
@@ -66,7 +72,10 @@ export const Base: Story = {
         new CustomEvent("x-mock-transcript", { detail: "world" }),
       );
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("WRONG"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "WRONG",
+          expect.any(String),
+        ),
       );
     });
     // Clear mock so story remains usable (use live transcript)

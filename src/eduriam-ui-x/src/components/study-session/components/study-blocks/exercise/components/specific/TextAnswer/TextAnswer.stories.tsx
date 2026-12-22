@@ -29,19 +29,28 @@ export const Base: Story = {
 
     await step?.("None", async () => {
       await expect(input).toBeInTheDocument();
-      await expect(args.onAnswerStateChange).toHaveBeenCalledWith("NONE");
+      await expect(args.onAnswerStateChange).toHaveBeenCalledWith(
+        "NONE",
+        expect.any(String),
+      );
     });
 
     await step?.("Correct", async () => {
       await userEvent.clear(input);
       await userEvent.type(input, "hello");
-      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("RIGHT");
+      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+        "RIGHT",
+        expect.any(String),
+      );
     });
 
     await step?.("Incorrect", async () => {
       await userEvent.clear(input);
       await userEvent.type(input, "world");
-      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("WRONG");
+      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+        "WRONG",
+        expect.any(String),
+      );
     });
   },
 };
@@ -66,7 +75,10 @@ export const WithCharacters: Story = {
       await userEvent.type(input, "c");
       await userEvent.click(canvas.getByText("'"));
       await userEvent.type(input, "est");
-      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("RIGHT");
+      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+        "RIGHT",
+        expect.any(String),
+      );
     });
   },
 };

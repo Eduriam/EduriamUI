@@ -23,7 +23,7 @@ export const Default: Story = {
     draggableId: "storybook-option-default",
   },
   play: async ({ canvas, args }) => {
-    await userEvent.click(canvas.getByRole("button", { name: /Button/i }));
+    await userEvent.click(canvas.getByText("Button", { exact: true }));
     await expect(args.onClick).toHaveBeenCalled();
   },
 };

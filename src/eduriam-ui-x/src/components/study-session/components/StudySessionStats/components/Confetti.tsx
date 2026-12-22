@@ -1,5 +1,6 @@
 import { soundCelebrationUrl } from "@eduriam/ui-core";
 import confetti from "canvas-confetti";
+
 import { useEffect } from "react";
 
 /**
@@ -22,7 +23,7 @@ export const Confetti: React.FC = () => {
     try {
       const audio = new Audio(soundCelebrationUrl);
       // Fire and forget; ignore play() Promise.
-      void audio.play();
+      void audio.play().catch(() => undefined);
     } catch {
       // Best-effort only; ignore audio errors.
     }

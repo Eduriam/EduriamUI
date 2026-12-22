@@ -32,17 +32,26 @@ export const Base: Story = {
   },
   play: async ({ canvas, args, step }) => {
     await step?.("None", async () => {
-      await expect(args.onAnswerStateChange).toHaveBeenCalledWith("NONE");
+      await expect(args.onAnswerStateChange).toHaveBeenCalledWith(
+        "NONE",
+        expect.any(String),
+      );
     });
 
     await step?.("Incorrect", async () => {
       await userEvent.click(canvas.getByText("Option 1"));
-      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("WRONG");
+      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+        "WRONG",
+        expect.any(String),
+      );
     });
 
     await step?.("Correct", async () => {
       await userEvent.click(canvas.getByText("Option 2"));
-      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("RIGHT");
+      await expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+        "RIGHT",
+        expect.any(String),
+      );
     });
   },
 };

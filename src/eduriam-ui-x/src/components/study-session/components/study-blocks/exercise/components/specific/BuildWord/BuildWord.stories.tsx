@@ -36,14 +36,20 @@ export const Base: Story = {
         await userEvent.click(canvas.getByRole("button", { name: ch }));
       }
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("RIGHT"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "RIGHT",
+          expect.any(String),
+        ),
       );
     });
     await step?.("Incorrect", async () => {
       await userEvent.click(canvas.getByRole("button", { name: "t" }));
       await userEvent.click(canvas.getByRole("button", { name: "h" }));
       await waitFor(() =>
-        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith("WRONG"),
+        expect(args.onAnswerStateChange).toHaveBeenLastCalledWith(
+          "WRONG",
+          expect.any(String),
+        ),
       );
     });
   },

@@ -1,11 +1,27 @@
 import { theme } from "@eduriam/ui-core";
+import { Player } from "@remotion/player";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Video } from "./Video";
+import { type IVideo, Video } from "./Video";
+
+const StoryComposition = ({ comp }: { comp: IVideo }) => <Video comp={comp} />;
 
 const meta: Meta<typeof Video> = {
   title: "x/video-manager/video-components/Video",
   component: Video,
+  render: (args) => (
+    <Player
+      component={StoryComposition}
+      inputProps={{ comp: args.comp }}
+      durationInFrames={300}
+      fps={30}
+      compositionWidth={1920}
+      compositionHeight={1080}
+      controls
+      style={{ width: "100%", height: "100%" }}
+      acknowledgeRemotionLicense={true}
+    />
+  ),
   decorators: [
     (Story) => (
       <div
