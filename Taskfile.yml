@@ -1,0 +1,32 @@
+version: '3'
+
+tasks:
+  install:
+    desc: Install locked dependencies
+    cmds:
+      - corepack yarn install --immutable
+  run:
+    desc: Run Storybook
+    cmds:
+      - corepack yarn storybook
+  build:
+    desc: Build both UI packages
+    cmds:
+      - corepack yarn build
+  lint:
+    desc: Run ESLint
+    cmds:
+      - corepack yarn lint
+  test:
+    desc: Run type checking and Storybook browser tests
+    cmds:
+      - corepack yarn typecheck
+      - corepack yarn vitest run
+  release:
+    desc: Release both UI packages (VERSION=v0.8.0)
+    requires:
+      vars: [VERSION]
+    env:
+      RELEASE_VERSION: '{{.VERSION}}'
+    cmds:
+      - node scripts/release.mjs

@@ -142,7 +142,7 @@ export const Hidden: Story = {
 
 /** Interactive demo: drag the slider to scrub through caption time. */
 export const WithTimeSlider: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [timeMs, setTimeMs] = useState(0);
     return (
       <Box sx={{ width: "100%", maxWidth: 720, mx: "auto" }}>

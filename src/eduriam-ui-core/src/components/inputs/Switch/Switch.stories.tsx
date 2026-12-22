@@ -22,7 +22,7 @@ export const On: Story = {
 };
 
 export const Playground: Story = {
-  render: () => {
+  render: function Render() {
     const [checked, setChecked] = useState(false);
     return <Switch checked={checked} onChange={setChecked} />;
   },

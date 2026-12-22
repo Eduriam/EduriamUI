@@ -1,53 +1,42 @@
-name: Build and Publish Packages
+name: Publish UI Release
 
 on:
-  push:
-    branches: [main]
+  release:
+    types: [published]
 
 permissions:
   contents: read
+  actions: read
   packages: write
 
 concurrency:
-  group: publish-packages-${{ github.ref }}
+  group: ui-package-release
   cancel-in-progress: false
 
 jobs:
-  build-and-publish:
+  publish:
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node (GitHub Packages registry)
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: 20
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
           registry-url: https://npm.pkg.github.com
-          scope: "@eduriam"
-
-      - name: Enable Corepack (Yarn v4)
-        run: |
-          corepack enable
-
-      - name: Install dependencies
-        run: |
-          yarn install --immutable
-
-      - name: Build all packages
-        run: |
-          yarn build
-
-      - name: Publish @eduriam/ui-core
+          scope: '@eduriam'
+      - name: Validate release
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ github.event.release.tag_name }}
         run: |
-          cd src/eduriam-ui-core
-          npm publish --ignore-scripts || echo "Publish skipped (likely version unchanged)"
-
-      - name: Publish @eduriam/ui-x
+          git merge-base --is-ancestor HEAD origin/main
+          node scripts/verify-release.mjs
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn build
+      - name: Pack and publish
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cd src/eduriam-ui-x
-          npm publish --ignore-scripts || echo "Publish skipped (likely version unchanged)"
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: node scripts/publish.mjs
