@@ -20,6 +20,7 @@ tasks:
   test:
     desc: Run type checking and Storybook browser tests
     cmds:
+      - corepack yarn build
       - corepack yarn typecheck
       - corepack yarn vitest run
   release:
