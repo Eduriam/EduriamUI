@@ -173,14 +173,16 @@ export const CodeExplainer: React.FC<ICodeExplainerProps> = ({ comp }) => {
       }}
     >
       <Box
+        data-test="video-code-panel"
         sx={{
           width: panelWidth,
-          maxWidth: "94vw",
-          borderRadius: 3,
+          maxWidth: "100%",
+          boxSizing: "border-box",
+          borderRadius: 2,
           border: `1px solid ${theme.panelBorder}`,
           backgroundColor: theme.panel,
           p: 3,
-          boxShadow: "0 24px 48px rgba(0, 0, 0, 0.28)",
+          boxShadow: 2,
           overflow: "visible",
         }}
       >

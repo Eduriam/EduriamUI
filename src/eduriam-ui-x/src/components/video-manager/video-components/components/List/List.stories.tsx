@@ -1,6 +1,7 @@
 import { theme } from "@eduriam/ui-core";
 import { Player } from "@remotion/player";
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect, waitFor, within } from "storybook/test";
 
 import { type IList, List } from "./List";
 
@@ -73,5 +74,50 @@ export const Ordered: Story = {
         { id: "s3", text: "Render the video", startTime: 2200 },
       ],
     },
+  },
+};
+
+export const PortraitTimedReveal: Story = {
+  args: {
+    comp: {
+      id: "portrait-list",
+      type: "LIST",
+      startTime: 0,
+      column: "first",
+      ordered: true,
+      items: [
+        { id: "one", text: "Connect the client to the load balancer" },
+        {
+          id: "two",
+          text: "Forward the request to a healthy service",
+          startTime: 1200,
+        },
+        { id: "three", text: "Return the response", startTime: 3000 },
+      ],
+    },
+  },
+  render: ({ comp }) => (
+    <Player
+      component={StoryComposition}
+      inputProps={{ comp }}
+      initialFrame={50}
+      durationInFrames={150}
+      fps={30}
+      compositionWidth={300}
+      compositionHeight={560}
+      style={{ width: 300 }}
+      acknowledgeRemotionLicense
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() =>
+      expect(
+        canvas.getByText("Forward the request to a healthy service"),
+      ).toBeVisible(),
+    );
+    await expect(canvas.queryByText("Return the response")).toBeNull();
+    const line = canvas.getByText("Forward the request to a healthy service");
+    await expect(line.getBoundingClientRect().width).toBeLessThanOrEqual(300);
   },
 };

@@ -8,6 +8,7 @@ import { Gif } from "../components/Gif/Gif";
 import { Image } from "../components/Image/Image";
 import { List } from "../components/List/List";
 import { Table } from "../components/Table/Table";
+import { VideoTechnicalDiagram } from "../components/TechnicalDiagram/VideoTechnicalDiagram";
 import { TerminalExplainer } from "../components/TerminalExplainer/TerminalExplainer";
 import { Text } from "../components/Text/Text";
 import { Video } from "../components/Video/Video";
@@ -21,6 +22,8 @@ import { MermaidStateDiagram } from "../components/diagrams/specific/MermaidStat
 export class VideoComponentFactory {
   static renderComponent(comp: VideoComponent): React.ReactNode {
     switch (comp.type) {
+      case "TECHNICAL_DIAGRAM":
+        return <VideoTechnicalDiagram comp={comp} />;
       case "TEXT":
         return <Text comp={comp} />;
       case "LIST":

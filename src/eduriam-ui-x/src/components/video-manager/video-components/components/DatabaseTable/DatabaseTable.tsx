@@ -18,6 +18,8 @@ export interface IDatabaseTable extends BaseVideoComponent {
   rows: DatabaseRow[];
   tableName?: string;
   maxHeight?: number | string;
+  /** Zero-based row positions to emphasize. */
+  highlightedRows?: number[];
 }
 
 export interface IDatabaseTableProps {
@@ -32,14 +34,18 @@ export const DatabaseTable: React.FC<IDatabaseTableProps> = ({ comp }) => (
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
+      minHeight: 0,
     }}
   >
-    <Box sx={{ width: "min(100%, 1180px)" }}>
+    <Box
+      sx={{ width: "min(100%, 1180px)", maxHeight: "100%", overflow: "auto" }}
+    >
       <SharedDatabaseTable
         columns={comp.columns}
         rows={comp.rows}
         tableName={comp.tableName}
-        maxHeight={comp.maxHeight ?? "min(520px, 72vh)"}
+        maxHeight={comp.maxHeight}
+        highlightedRows={comp.highlightedRows}
       />
     </Box>
   </Box>

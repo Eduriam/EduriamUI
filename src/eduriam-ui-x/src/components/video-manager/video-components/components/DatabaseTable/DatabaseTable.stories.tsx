@@ -1,5 +1,6 @@
 import { theme } from "@eduriam/ui-core";
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect, within } from "storybook/test";
 
 import { DatabaseTable } from "./DatabaseTable";
 
@@ -103,5 +104,58 @@ export const UsersTable: Story = {
         },
       ],
     },
+  },
+};
+
+export const PortraitHighlightedRows: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ width: 280 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    comp: {
+      id: "portrait-results",
+      type: "DATABASE_TABLE",
+      startTime: 0,
+      column: "first",
+      tableName: "matching_orders",
+      columns: [{ key: "id" }, { key: "customer_id" }],
+      rows: [
+        { id: 42, customer_id: 1 },
+        { id: 43, customer_id: null },
+      ],
+      highlightedRows: [0],
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const table = canvas.getByRole("table");
+    await expect(canvas.getByRole("row", { name: "42 1" })).toHaveAttribute(
+      "data-highlighted",
+      "true",
+    );
+    await expect(canvas.getByText("NULL")).toBeVisible();
+    await expect(table.scrollWidth).toBeLessThanOrEqual(table.clientWidth);
+  },
+};
+
+export const EmptyResult: Story = {
+  args: {
+    comp: {
+      id: "empty-results",
+      type: "DATABASE_TABLE",
+      startTime: 0,
+      column: "first",
+      columns: [{ key: "id" }],
+      rows: [],
+    },
+  },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByText("No rows returned."),
+    ).toBeVisible();
   },
 };

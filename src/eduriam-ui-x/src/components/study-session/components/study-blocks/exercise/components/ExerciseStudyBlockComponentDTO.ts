@@ -1,4 +1,5 @@
 import { IDString } from "../../../../../../models/ID";
+import type { TechnicalDiagramData } from "../../../shared/TechnicalDiagram/contract";
 import { ExerciseStudyBlockComponentType } from "./ExerciseStudyBlockComponentTypes";
 import type { CodeEditorTab } from "./specific/CodeEditor/CodeEditorTypes";
 import { MatchOptionDTO } from "./specific/MatchingAnswer/matching-options/MatchOptionDTO";
@@ -8,6 +9,11 @@ export interface BaseExerciseStudyBlockComponent {
   id: IDString;
   /** Optional audio attached to this component, played sequentially by the study block. */
   audio?: { url: string };
+}
+
+export interface TechnicalDiagramExerciseComponent
+  extends BaseExerciseStudyBlockComponent, TechnicalDiagramData {
+  type: ExerciseStudyBlockComponentType.TECHNICAL_DIAGRAM;
 }
 
 export interface HeaderComponent extends BaseExerciseStudyBlockComponent {
@@ -142,6 +148,7 @@ export interface ArchitectureDiagramComponent extends DiagramComponentBase {
 }
 
 export type ExerciseStudyBlockComponentDTO =
+  | TechnicalDiagramExerciseComponent
   | HeaderComponent
   | ParagraphComponent
   | TextAnswerComponent

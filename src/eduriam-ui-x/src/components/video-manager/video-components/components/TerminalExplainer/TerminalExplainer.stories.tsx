@@ -1,8 +1,12 @@
 import { theme } from "@eduriam/ui-core";
-import type { Meta, StoryObj } from "@storybook/react";
 import { Player } from "@remotion/player";
+import type { Meta, StoryObj } from "@storybook/react";
+import { expect } from "storybook/test";
 
-import { TerminalExplainer, type ITerminalExplainer } from "./TerminalExplainer";
+import {
+  type ITerminalExplainer,
+  TerminalExplainer,
+} from "./TerminalExplainer";
 import { getTotalDurationFramesFromStepStarts } from "./util/timing";
 
 const STORYBOOK_FPS = 30;
@@ -178,5 +182,28 @@ Time:        15.62 s`,
         2800,
       ),
     },
+  },
+};
+
+export const PortraitPanel: Story = {
+  args: CommandWalkthrough.args,
+  render: (args) => (
+    <Player
+      component={StoryComposition}
+      inputProps={{ comp: args.comp }}
+      durationInFrames={getDurationInFrames(args.comp)}
+      fps={STORYBOOK_FPS}
+      compositionWidth={300}
+      compositionHeight={560}
+      style={{ width: 300 }}
+      acknowledgeRemotionLicense
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const panel = canvasElement.querySelector(
+      '[data-test="video-terminal-panel"]',
+    );
+    await expect(panel).not.toBeNull();
+    await expect(panel!.getBoundingClientRect().width).toBeLessThanOrEqual(300);
   },
 };

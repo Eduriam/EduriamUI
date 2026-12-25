@@ -10,10 +10,10 @@ import React, {
   useState,
 } from "react";
 
-import { VideoBuilder } from "../video-builder/VideoBuilder";
+import { millisecondsToFrames } from "../util/timing";
+import { Composition, VideoBuilder } from "../video-builder/VideoBuilder";
 import { Caption } from "../video-scenes/Scene";
 import type { VideoDefinition } from "../video/VideoDefinition";
-import { millisecondsToFrames } from "../util/timing";
 import styles from "./VideoPlayer.module.css";
 import { Captions } from "./components/Captions/Captions";
 import {
@@ -63,17 +63,22 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
   playbackRef,
 }) => {
   const playerRef = useRef<PlayerRef>(null);
-  useImperativeHandle(playbackRef, () => ({
-    pauseAndGetFrame() {
-      const player = playerRef.current;
-      if (!player) return undefined;
-      player.pause();
-      return player.getCurrentFrame();
-    },
-  }), []);
+  useImperativeHandle(
+    playbackRef,
+    () => ({
+      pauseAndGetFrame() {
+        const player = playerRef.current;
+        if (!player) return undefined;
+        player.pause();
+        return player.getCurrentFrame();
+      },
+    }),
+    [],
+  );
 
-  const { videoComponent, durationInFrames, fps, videoWidth, videoHeight } =
-    useMemo(() => VideoBuilder.buildVideo(videoDefinition), [videoDefinition]);
+  const { fps, scenes, videoWidth, videoHeight } = videoDefinition;
+  const durationInFrames = VideoBuilder.durationInFrames(scenes, fps);
+  const inputProps = useMemo(() => ({ scenes, fps }), [scenes, fps]);
 
   const [currentFrame, setCurrentFrame] = useState(0);
   const [playbackState, setPlaybackState] = useState<VideoPlaybackState>(
@@ -94,7 +99,7 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
     };
     const onSeek = ({ detail }: { detail: { frame: number } }) => {
       setCurrentFrame(detail.frame);
-      setPlaybackState((state) => state === "ended" ? "paused" : state);
+      setPlaybackState((state) => (state === "ended" ? "paused" : state));
     };
 
     const onPlay = () => setPlaybackState("playing");
@@ -119,12 +124,18 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
       player.removeEventListener("pause", onPause);
       player.removeEventListener("ended", handleEnded);
     };
-  }, [durationInFrames, videoDefinition, onEnded]);
+  }, [durationInFrames, scenes, onEnded]);
 
   useEffect(() => {
     if (!seekRequest) return;
     playerRef.current?.seekTo(
-      Math.max(0, Math.min(durationInFrames - 1, millisecondsToFrames(seekRequest.timeMs, fps))),
+      Math.max(
+        0,
+        Math.min(
+          durationInFrames - 1,
+          millisecondsToFrames(seekRequest.timeMs, fps),
+        ),
+      ),
     );
   }, [seekRequest, fps, durationInFrames]);
 
@@ -229,7 +240,8 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
     >
       <Player
         ref={playerRef as React.RefObject<PlayerRef>}
-        component={videoComponent}
+        component={Composition}
+        inputProps={inputProps}
         durationInFrames={durationInFrames}
         fps={fps}
         compositionWidth={videoWidth}
@@ -245,7 +257,11 @@ export const VideoPlayer: React.FC<IVideoPlayer> = ({
 
       <VideoOverlayControls
         playbackState={playbackState}
-        progress={playbackState === "ended" ? 100 : (currentFrame / durationInFrames) * 100}
+        progress={
+          playbackState === "ended"
+            ? 100
+            : (currentFrame / durationInFrames) * 100
+        }
         isMuted={isMuted}
         visible={hovered}
         onPlayPause={handlePlayPause}

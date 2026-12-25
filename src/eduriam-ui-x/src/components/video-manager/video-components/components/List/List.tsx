@@ -27,6 +27,7 @@ export const List: React.FC<IListProps> = ({ comp }) => {
       sx={{
         position: "absolute",
         inset: 0,
+        containerType: "inline-size",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -38,6 +39,8 @@ export const List: React.FC<IListProps> = ({ comp }) => {
           flexDirection: "column",
           gap: "24px",
           alignItems: "flex-start",
+          minWidth: 0,
+          maxWidth: "100%",
         }}
       >
         {comp.items.map((item, index) => {
@@ -57,7 +60,18 @@ export const List: React.FC<IListProps> = ({ comp }) => {
                 }}
               >
                 <ListDot ordered={comp.ordered} number={index + 1} />
-                <Typography variant="h2">{item.text}</Typography>
+                <Typography
+                  variant="h2"
+                  sx={{
+                    minWidth: 0,
+                    overflowWrap: "anywhere",
+                    "@container (max-width: 480px)": {
+                      fontSize: "clamp(1.05rem, 5cqi, 1.7rem)",
+                    },
+                  }}
+                >
+                  {item.text}
+                </Typography>
               </Box>
             </Sequence>
           ) : (
@@ -71,7 +85,18 @@ export const List: React.FC<IListProps> = ({ comp }) => {
               }}
             >
               <ListDot ordered={comp.ordered} number={index + 1} />
-              <Typography variant="h2">{item.text}</Typography>
+              <Typography
+                variant="h2"
+                sx={{
+                  minWidth: 0,
+                  overflowWrap: "anywhere",
+                  "@container (max-width: 480px)": {
+                    fontSize: "clamp(1.05rem, 5cqi, 1.7rem)",
+                  },
+                }}
+              >
+                {item.text}
+              </Typography>
             </Box>
           );
         })}

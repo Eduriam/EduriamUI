@@ -1,10 +1,15 @@
 import { theme } from "@eduriam/ui-core";
-import type { Meta, StoryObj } from "@storybook/react";
 import { Player } from "@remotion/player";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect } from "storybook/test";
 
 import { CodeExplainer, type ICodeExplainer } from "./CodeExplainer";
-import { getGrammar, getLineTokens, getTokenColor, getTokenColors } from "./util/syntax";
+import {
+  getGrammar,
+  getLineTokens,
+  getTokenColor,
+  getTokenColors,
+} from "./util/syntax";
 import { getTotalDurationFramesFromStepStarts } from "./util/timing";
 
 const STORYBOOK_FPS = 30;
@@ -22,7 +27,9 @@ const getDurationInFrames = (comp: ICodeExplainer): number => {
   });
 };
 
-const withStepStartTimes = <T extends { id: string; language: string; code: string }>(
+const withStepStartTimes = <
+  T extends { id: string; language: string; code: string },
+>(
   steps: T[],
   stepIntervalMs: number,
 ): Array<T & { startTime: number }> =>
@@ -159,33 +166,34 @@ export const JavaScriptWalkthrough: Story = {
       startTime: 0,
       column: "first",
       showLineNumbers: true,
-      steps: withStepStartTimes([
-        {
-          id: "step-1",
-          language: "ts",
-          code: `const user = {
+      steps: withStepStartTimes(
+        [
+          {
+            id: "step-1",
+            language: "ts",
+            code: `const user = {
   name: "Ada",
   age: 26,
 };
 
 console.log(user);
 //           ^?`,
-        },
-        {
-          id: "step-2",
-          language: "ts",
-          code: `const user = {
+          },
+          {
+            id: "step-2",
+            language: "ts",
+            code: `const user = {
   name: "Ada",
   age: 26,
 };
 
 // @errors: 2339
 console.log(user.location);`,
-        },
-        {
-          id: "step-3",
-          language: "ts",
-          code: `const user = {
+          },
+          {
+            id: "step-3",
+            language: "ts",
+            code: `const user = {
   name: "Ada",
   age: 26,
   location: "London",
@@ -193,8 +201,10 @@ console.log(user.location);`,
 
 console.log(user.location);
 //           ^?`,
-        },
-      ], 2400),
+          },
+        ],
+        2400,
+      ),
     },
   },
 };
@@ -208,27 +218,30 @@ export const FewLinesLargeFont: Story = {
       startTime: 0,
       column: "first",
       showLineNumbers: true,
-      steps: withStepStartTimes([
-        {
-          id: "few-1",
-          language: "ts",
-          code: `const isReady = true;
+      steps: withStepStartTimes(
+        [
+          {
+            id: "few-1",
+            language: "ts",
+            code: `const isReady = true;
 
 if (isReady) {
   console.log("Start");
 }`,
-        },
-        {
-          id: "few-2",
-          language: "ts",
-          code: `const isReady = true;
+          },
+          {
+            id: "few-2",
+            language: "ts",
+            code: `const isReady = true;
 
 if (isReady) {
   console.log("Start");
 }
 //           ^?`,
-        },
-      ], 2800),
+          },
+        ],
+        2800,
+      ),
     },
   },
 };
@@ -242,11 +255,12 @@ export const ManyLinesSmallerFont: Story = {
       startTime: 0,
       column: "first",
       showLineNumbers: true,
-      steps: withStepStartTimes([
-        {
-          id: "many-1",
-          language: "ts",
-          code: `type User = {
+      steps: withStepStartTimes(
+        [
+          {
+            id: "many-1",
+            language: "ts",
+            code: `type User = {
   id: string;
   name: string;
   email: string;
@@ -261,11 +275,11 @@ const users: User[] = [
 
 const admins = users.filter((u) => u.role === "admin");
 console.log(admins);`,
-        },
-        {
-          id: "many-2",
-          language: "ts",
-          code: `type User = {
+          },
+          {
+            id: "many-2",
+            language: "ts",
+            code: `type User = {
   id: string;
   name: string;
   email: string;
@@ -281,8 +295,10 @@ const users: User[] = [
 // @errors: 2339
 const admins = users.filter((u) => u.permissions.includes("manage_users"));
 console.log(admins);`,
-        },
-      ], 3000),
+          },
+        ],
+        3000,
+      ),
     },
   },
 };
@@ -296,21 +312,24 @@ export const LongLineWrapsToFit: Story = {
       startTime: 0,
       column: "first",
       showLineNumbers: true,
-      steps: withStepStartTimes([
-        {
-          id: "wrap-1",
-          language: "ts",
-          code: `const requestUrl = "https://api.example.dev/v1/very/long/path/that/keeps/going/and/going/and/contains/query?include=profile,settings,permissions,subscriptions,activityLog,notifications&locale=en-US&fallback=true";
+      steps: withStepStartTimes(
+        [
+          {
+            id: "wrap-1",
+            language: "ts",
+            code: `const requestUrl = "https://api.example.dev/v1/very/long/path/that/keeps/going/and/going/and/contains/query?include=profile,settings,permissions,subscriptions,activityLog,notifications&locale=en-US&fallback=true";
 console.log(requestUrl);`,
-        },
-        {
-          id: "wrap-2",
-          language: "ts",
-          code: `const requestUrl = "https://api.example.dev/v1/very/long/path/that/keeps/going/and/going/and/contains/query?include=profile,settings,permissions,subscriptions,activityLog,notifications&locale=en-US&fallback=true";
+          },
+          {
+            id: "wrap-2",
+            language: "ts",
+            code: `const requestUrl = "https://api.example.dev/v1/very/long/path/that/keeps/going/and/going/and/contains/query?include=profile,settings,permissions,subscriptions,activityLog,notifications&locale=en-US&fallback=true";
 //           ^?
 console.log(requestUrl);`,
-        },
-      ], 3200),
+          },
+        ],
+        3200,
+      ),
     },
   },
 };
@@ -324,23 +343,26 @@ export const LongCodeAutoScroll: Story = {
       startTime: 0,
       column: "first",
       showLineNumbers: true,
-      steps: withStepStartTimes([
-        {
-          id: "scroll-focus-1",
-          language: "ts",
-          code: longCodeFocusGroup,
-        },
-        {
-          id: "scroll-focus-2",
-          language: "ts",
-          code: longCodeFocusResult,
-        },
-        {
-          id: "scroll-error-3",
-          language: "ts",
-          code: longCodeWithError,
-        },
-      ], 3200),
+      steps: withStepStartTimes(
+        [
+          {
+            id: "scroll-focus-1",
+            language: "ts",
+            code: longCodeFocusGroup,
+          },
+          {
+            id: "scroll-focus-2",
+            language: "ts",
+            code: longCodeFocusResult,
+          },
+          {
+            id: "scroll-error-3",
+            language: "ts",
+            code: longCodeWithError,
+          },
+        ],
+        3200,
+      ),
     },
   },
 };
@@ -354,11 +376,12 @@ export const CSharpWalkthrough: Story = {
       startTime: 0,
       column: "first",
       showLineNumbers: true,
-      steps: withStepStartTimes([
-        {
-          id: "csharp-1",
-          language: "csharp",
-          code: `// A simple greeting
+      steps: withStepStartTimes(
+        [
+          {
+            id: "csharp-1",
+            language: "csharp",
+            code: `// A simple greeting
 public class Greeter
 {
     public string Greet(string name)
@@ -366,11 +389,11 @@ public class Greeter
         return "Hello, " + name;
     }
 }`,
-        },
-        {
-          id: "csharp-2",
-          language: "csharp",
-          code: `// A simple greeting
+          },
+          {
+            id: "csharp-2",
+            language: "csharp",
+            code: `// A simple greeting
 public class Greeter
 {
     public string Greet(string name)
@@ -381,30 +404,59 @@ public class Greeter
 
 var greeting = new Greeter().Greet("Ada");
 Console.WriteLine(greeting);`,
-          callouts: [
-            {
-              lineNumber: 11,
-              message: "The greeting is written to the console.",
-              code: `Console.WriteLine("Hello, Ada");`,
-            },
-          ],
-        },
-      ], 2800),
+            callouts: [
+              {
+                lineNumber: 11,
+                message: "The greeting is written to the console.",
+                code: `Console.WriteLine("Hello, Ada");`,
+              },
+            ],
+          },
+        ],
+        2800,
+      ),
     },
   },
   play: async () => {
     expect(getGrammar("csharp")).toBeDefined();
     const tokens = [
-      ...getLineTokens('public class Greeter { string name = "Ada"; int count = 1; }', "csharp"),
+      ...getLineTokens(
+        'public class Greeter { string name = "Ada"; int count = 1; }',
+        "csharp",
+      ),
       ...getLineTokens("// A simple greeting", "csharp"),
     ];
     const colors = getTokenColors("DARK");
-    for (const type of ["keyword", "class-name", "string", "number", "comment"]) {
+    for (const type of [
+      "keyword",
+      "class-name",
+      "string",
+      "number",
+      "comment",
+    ]) {
       expect(tokens.some((token) => token.type === type)).toBe(true);
       expect(getTokenColor(type, colors, "#e2e8f0")).not.toBe("#e2e8f0");
     }
   },
 };
 
-
-
+export const PortraitPanel: Story = {
+  args: JavaScriptWalkthrough.args,
+  render: (args) => (
+    <Player
+      component={StoryComposition}
+      inputProps={{ comp: args.comp }}
+      durationInFrames={getDurationInFrames(args.comp)}
+      fps={STORYBOOK_FPS}
+      compositionWidth={300}
+      compositionHeight={560}
+      style={{ width: 300 }}
+      acknowledgeRemotionLicense
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const panel = canvasElement.querySelector('[data-test="video-code-panel"]');
+    await expect(panel).not.toBeNull();
+    await expect(panel!.getBoundingClientRect().width).toBeLessThanOrEqual(300);
+  },
+};

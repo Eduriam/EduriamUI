@@ -9,6 +9,7 @@ import type { IGif } from "./components/Gif/Gif";
 import type { IImage } from "./components/Image/Image";
 import type { IList } from "./components/List/List";
 import type { ITable } from "./components/Table/Table";
+import type { ITechnicalDiagram } from "./components/TechnicalDiagram/VideoTechnicalDiagram";
 import type { ITerminalExplainer } from "./components/TerminalExplainer/TerminalExplainer";
 import type { IText } from "./components/Text/Text";
 import type { IVideo } from "./components/Video/Video";
@@ -39,6 +40,7 @@ export interface BackgroundVideoComponent {
 
 /** Union of all renderable content components in RAW slide columns. */
 export type VideoComponent =
+  | ITechnicalDiagram
   | IText
   | IList
   | ITable

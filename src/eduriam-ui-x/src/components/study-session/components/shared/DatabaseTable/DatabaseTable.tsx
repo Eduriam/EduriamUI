@@ -27,6 +27,7 @@ export interface DatabaseTableProps {
   tableName?: string;
   maxHeight?: number | string;
   variant?: "bordered" | "borderless";
+  highlightedRows?: number[];
 }
 
 const formatValue = (value: DatabaseValue): string => {
@@ -47,6 +48,7 @@ export const DatabaseTable: React.FC<DatabaseTableProps> = ({
   tableName,
   maxHeight,
   variant = "bordered",
+  highlightedRows = [],
 }) => {
   const noRowsColSpan = columns.length;
   const hasTitle = (tableName ?? "").trim().length > 0;
@@ -56,6 +58,8 @@ export const DatabaseTable: React.FC<DatabaseTableProps> = ({
     <Box
       sx={{
         width: "100%",
+        boxSizing: "border-box",
+        containerType: "inline-size",
         px: isBorderless ? 0 : { xs: 0.75, sm: 2, md: 3 },
         py: isBorderless ? 0 : { xs: 0.5, sm: 1.5, md: 2 },
       }}
@@ -79,7 +83,7 @@ export const DatabaseTable: React.FC<DatabaseTableProps> = ({
               borderBottom: isBorderless
                 ? "none"
                 : `1px solid ${theme.palette.divider}`,
-              backgroundColor: theme.palette.text.disabled,
+              backgroundColor: theme.palette.action.selected,
             })}
           >
             <Typography variant="code" fontWeight={700}>
@@ -118,7 +122,7 @@ export const DatabaseTable: React.FC<DatabaseTableProps> = ({
                       textTransform: "uppercase",
                       fontWeight: 700,
                       color: "text.secondary",
-                      fontSize: { xs: "0.68rem", sm: "0.8rem", md: "0.875rem" },
+                      fontSize: "clamp(0.7rem, 3cqi, 0.875rem)",
                     }}
                   >
                     {column.label ?? column.key}
@@ -145,11 +149,21 @@ export const DatabaseTable: React.FC<DatabaseTableProps> = ({
             {rows.map((row, rowIndex) => (
               <MuiTableRow
                 key={rowIndex}
-                sx={(theme) => ({
-                  "&:nth-of-type(2n)": {
-                    backgroundColor: theme.palette.background.default,
+                data-highlighted={
+                  highlightedRows.includes(rowIndex) || undefined
+                }
+                sx={{
+                  bgcolor: highlightedRows.includes(rowIndex)
+                    ? "action.selected"
+                    : undefined,
+                  "&:nth-of-type(2n):not([data-highlighted])": {
+                    bgcolor: "background.default",
                   },
-                })}
+                  "&[data-highlighted] td:first-of-type": {
+                    boxShadow: (theme) =>
+                      `inset 3px 0 ${theme.palette.primary.main}`,
+                  },
+                }}
               >
                 {columns.map((column) => {
                   const value = row[column.key] ?? null;
@@ -173,11 +187,7 @@ export const DatabaseTable: React.FC<DatabaseTableProps> = ({
                         sx={{
                           color: isNull ? "text.secondary" : "text.primary",
                           fontStyle: isNull ? "italic" : "normal",
-                          fontSize: {
-                            xs: "0.68rem",
-                            sm: "0.8rem",
-                            md: "0.875rem",
-                          },
+                          fontSize: "clamp(0.7rem, 3cqi, 0.875rem)",
                         }}
                       >
                         {formatValue(value)}

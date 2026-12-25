@@ -3,6 +3,7 @@ import React from "react";
 import { AnswerState } from "../../../../types/AnswerState";
 import type { StudySessionDataTest } from "../../../../types/StudySessionDataTest";
 import type { StudySessionLocalization } from "../../../../types/StudySessionLocalization";
+import { TechnicalDiagram } from "../../../shared/TechnicalDiagram/TechnicalDiagram";
 import { ExerciseStudyBlockComponentDTO } from "./ExerciseStudyBlockComponentDTO";
 import { ExerciseStudyBlockComponentType } from "./ExerciseStudyBlockComponentTypes";
 import BuildWord from "./specific/BuildWord/BuildWord";
@@ -158,6 +159,8 @@ export const ExerciseStudyBlockComponent: React.FC<
       return <EntityRelationshipDiagram chart={component.chart} />;
     case ExerciseStudyBlockComponentType.GIT_GRAPH_DIAGRAM:
       return <GitGraphDiagram chart={component.chart} />;
+    case ExerciseStudyBlockComponentType.TECHNICAL_DIAGRAM:
+      return <TechnicalDiagram {...component} />;
     case ExerciseStudyBlockComponentType.ARCHITECTURE_DIAGRAM:
       return <ArchitectureDiagram chart={component.chart} />;
     default:

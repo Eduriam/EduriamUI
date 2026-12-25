@@ -2,9 +2,9 @@ import { AbsoluteFill, Html5Audio, Sequence } from "remotion";
 
 import React from "react";
 
+import { millisecondsToFrames } from "../util/timing";
 import type { Scene } from "../video-scenes/Scene";
 import { SlideFactory } from "../video-slides/factory/SlideFactory";
-import { millisecondsToFrames } from "../util/timing";
 import type { Video } from "../video/Video";
 import type { VideoDefinition } from "../video/VideoDefinition";
 import { buildSlideTimings } from "./slideTiming";
@@ -53,12 +53,12 @@ const SceneRenderer: React.FC<SceneRendererProps> = ({
   );
 };
 
-interface CompositionProps {
+type CompositionProps = {
   scenes: Scene[];
   fps: number;
-}
+};
 
-const Composition: React.FC<CompositionProps> = ({ scenes, fps }) => {
+export const Composition: React.FC<CompositionProps> = ({ scenes, fps }) => {
   let currentFrame = 0;
 
   return (
@@ -91,6 +91,13 @@ const Composition: React.FC<CompositionProps> = ({ scenes, fps }) => {
  * Use {@link VideoBuilder.buildVideo} to create a {@link Video} from a {@link VideoDefinition}.
  */
 export class VideoBuilder {
+  static durationInFrames(scenes: Scene[], fps: number): number {
+    return scenes.reduce(
+      (total, scene) => total + Math.round((scene.duration / 1000) * fps),
+      0,
+    );
+  }
+
   /**
    * Builds a Remotion composition from a {@link VideoDefinition}.
    *
@@ -101,9 +108,7 @@ export class VideoBuilder {
   static buildVideo(definition: VideoDefinition): Video {
     const { scenes, fps, videoWidth, videoHeight } = definition;
 
-    const durationInFrames = scenes.reduce((total, scene) => {
-      return total + Math.round((scene.duration / 1000) * fps);
-    }, 0);
+    const durationInFrames = VideoBuilder.durationInFrames(scenes, fps);
 
     const videoComponent: React.FC = () => (
       <Composition scenes={scenes} fps={fps} />

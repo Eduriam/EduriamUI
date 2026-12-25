@@ -192,13 +192,15 @@ export const TerminalExplainer: React.FC<ITerminalExplainerProps> = ({
     >
       <Box
         ref={panelRef}
+        data-test="video-terminal-panel"
         sx={{
           width: panelWidth,
-          maxWidth: "94vw",
-          borderRadius: 3,
+          maxWidth: "100%",
+          boxSizing: "border-box",
+          borderRadius: 2,
           border: `1px solid ${theme.panelBorder}`,
           backgroundColor: theme.panel,
-          boxShadow: "0 24px 48px rgba(0, 0, 0, 0.36)",
+          boxShadow: 2,
           overflow: "hidden",
         }}
       >

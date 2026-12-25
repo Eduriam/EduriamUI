@@ -28,7 +28,17 @@ export { CodeBlank } from "./components/shared/CodeBlank";
 export type { CodeBlankProps } from "./components/shared/CodeBlank";
 
 // Types and Models
-export type { ExerciseStudyBlockComponentDTO } from "./components/study-blocks/exercise/components/ExerciseStudyBlockComponentDTO";
+export { TechnicalDiagram } from "./components/shared/TechnicalDiagram/TechnicalDiagram";
+export {
+  TechnicalIllustration,
+  type TechnicalIllustrationProps,
+} from "./components/shared/TechnicalDiagram/TechnicalIllustration";
+export * from "./components/shared/TechnicalDiagram/contract";
+export { technicalIllustrations } from "./components/shared/TechnicalDiagram/technicalIllustrations";
+export type {
+  TechnicalDiagramExerciseComponent,
+  ExerciseStudyBlockComponentDTO,
+} from "./components/study-blocks/exercise/components/ExerciseStudyBlockComponentDTO";
 export { ExerciseStudyBlockComponentType } from "./components/study-blocks/exercise/components/ExerciseStudyBlockComponentTypes";
 export type { MultipleChoiceExerciseDataTest } from "./components/study-blocks/exercise/components/specific/MultipleChoiceExercise/MultipleChoiceExercise";
 export type { ExerciseStudyBlockDTO } from "./components/study-blocks/exercise/ExerciseStudyBlockDTO";

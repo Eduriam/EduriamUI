@@ -1,4 +1,5 @@
 export enum ExerciseStudyBlockComponentType {
+  TECHNICAL_DIAGRAM = "TECHNICAL_DIAGRAM",
   HEADER = "HEADER",
   PARAGRAPH = "PARAGRAPH",
   SHORT_AUDIO = "SHORT_AUDIO",

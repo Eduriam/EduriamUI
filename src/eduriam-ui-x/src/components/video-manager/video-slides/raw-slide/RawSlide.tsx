@@ -3,6 +3,7 @@ import { AbsoluteFill, Sequence } from "remotion";
 
 import React from "react";
 
+import { millisecondsToFrames } from "../../util/timing";
 import type {
   BackgroundComponent,
   VideoComponent,
@@ -17,7 +18,6 @@ import {
   type IBackgroundVideo,
 } from "../../video-components/components/BackgroundVideo/BackgroundVideo";
 import { VideoComponentFactory } from "../../video-components/factory/VideoComponentFactory";
-import { millisecondsToFrames } from "../../util/timing";
 import type { BaseSlide } from "../BaseSlide";
 import { Column } from "./Column";
 
@@ -108,12 +108,21 @@ export const RawSlide: React.FC<IRawSlideProps> = ({ slide, fps }) => {
         />
       )}
 
-      <AbsoluteFill style={{ boxSizing: "border-box", padding: "24px" }}>
+      <AbsoluteFill
+        style={{
+          boxSizing: "border-box",
+          padding: "clamp(8px, 2%, 24px)",
+          containerType: "inline-size",
+        }}
+      >
         <Stack
           width="100%"
           height="100%"
-          direction={{ xs: "column", sm: "row" }}
-          spacing={{ xs: 3, sm: 4 }}
+          sx={{
+            flexDirection: "column",
+            gap: 1.5,
+            "@container (min-width: 600px)": { flexDirection: "row", gap: 3 },
+          }}
         >
           {visibleColumns.map((column) => (
             <Column key={column}>
